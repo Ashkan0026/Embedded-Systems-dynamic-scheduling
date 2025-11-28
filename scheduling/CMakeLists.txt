@@ -1,7 +1,7 @@
 # Create a library for the scheduler implementation
 add_library(scheduler
-    scheduler1.c
-    scheduler2.c
+    scheduler.c
+    scheduling-algorithms.c
 )
 
 # Set the include directory for this library
