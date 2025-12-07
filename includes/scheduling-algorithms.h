@@ -44,6 +44,26 @@ int edfImplementation(const TaskState *taskStates, uint8_t numTasks);
  */
 int llfImplementation(const TaskState *taskStates, uint8_t numTasks, Tick now);
 
+/**
+ * @brief This function implement the shortest remaining time first algorithm, which chooses the task with the shortest remaining time
+ * 
+ * @param taskStates 
+ * @param numTasks 
+ * @return int 
+ */
+int srtImplementation(const TaskState *taskStates, uint8_t numTasks);
+
+/**
+ * @brief This function implements the an EDF variant that biases towards cheaper tasks when CPU utilization is high
+ * 
+ * @param taskStates 
+ * @param numTasks 
+ * @param now 
+ * @return int 
+ */
+// int edfEnergyAwareImplementation(const TaskState *taskStates, uint8_t numTasks, Tick now);
+
+
 #ifdef __cplusplus
 }
 #endif

@@ -3,22 +3,21 @@
 #include <float.h>
 #include <limits.h>
 
-void InitializeTasksStates(TaskState *tasksStates, const TaskConfig *tasksCfgs, uint8_t numTasks, Tick startTime)
+void InitializeTasksStates(const TaskConfig *cfgs,
+                           TaskState        *states,
+                           uint8_t           numTasks,
+                           Tick              startTime)
 {
-    memset(tasksStates, 0, sizeof(TaskState) * numTasks);
+    memset(states, 0, sizeof(TaskState) * numTasks);
 
-    for (uint8_t i = 0; i < numTasks; i++)
+    for (uint8_t i = 0; i < numTasks; ++i)
     {
-        tasksStates[i].taskCfg = &tasksCfgs[i];
-        tasksStates[i].ready = 0;
-        tasksStates[i].next_release = startTime;
-        tasksStates[i].abs_deadline = 0;
-        tasksStates[i].remaining = 0;
-        tasksStates[i].jobs_completed = 0;
-        tasksStates[i].osHandle = NULL;
-        tasksStates[i].jobs_missed = 0;
-        tasksStates[i].jobs_released = 0;
-        tasksStates[i].last_start = 0;
+        states[i].taskCfg      = (TaskConfig *)&cfgs[i];  // or cast away const
+        states[i].osHandle     = NULL;
+        states[i].ready        = 0;
+        states[i].next_release = startTime;
+        states[i].abs_deadline = 0;
+        states[i].remaining    = 0;
     }
 }
 

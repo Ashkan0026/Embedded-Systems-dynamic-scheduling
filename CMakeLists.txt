@@ -4,15 +4,15 @@ project(MyProject)
 # Set the C standard
 set(CMAKE_C_STANDARD 11)
 
-# Include directories
-include_directories(include)
 
 # Add subdirectories for task and scheduler
 add_subdirectory(task)
 add_subdirectory(scheduling)
 
 # Add the main executable
-add_executable(main main.c)
+add_executable(scheduling_sim main.c)
 
 # Link the task and scheduler libraries
-target_link_libraries(main task scheduler)
+target_link_libraries(scheduling_sim task_lib scheduler_lib)
+
+target_include_directories(scheduling_sim PRIVATE ${PROJECT_SOURCE_DIR}/includes)

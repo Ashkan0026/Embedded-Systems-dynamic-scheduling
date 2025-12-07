@@ -94,3 +94,24 @@ int llfImplementation(const TaskState *taskStates, uint8_t numTasks, Tick now)
     }
     return best_idx;
 }
+
+int srtImplementation(const TaskState *taskStates, uint8_t numTasks)
+{
+    int best = -1;
+    Tick bestRem = (Tick)-1;
+
+    for (uint8_t i = 0; i < numTasks; ++i)
+    {
+        const TaskState *ts = &taskStates[i];
+        if (!ts->ready || ts->remaining == 0)
+            continue;
+
+        if (best < 0 || ts->remaining < bestRem)
+        {
+            best = i;
+            bestRem = ts->remaining;
+        }
+    }
+    return best;
+}
+

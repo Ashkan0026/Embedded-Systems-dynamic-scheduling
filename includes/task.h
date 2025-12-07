@@ -79,7 +79,10 @@ typedef struct
  * @param numTasks      Number of tasks to initialize
  * @param startTime     The start time
  */
-void InitializeTasksStates(TaskConfig *tasks, const TaskState *cfgs, uint8_t numTasks, Tick startTime);
+void InitializeTasksStates(const TaskConfig *cfgs,
+                           TaskState        *states,
+                           uint8_t           numTasks,
+                           Tick              startTime);
 
 
 /**
